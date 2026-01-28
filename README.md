@@ -82,15 +82,23 @@ A Node.js backend service to scan GitHub issues and analyze them using Google Ge
 
 ## Storage Decision
 
-We use **SQLite** (`sqlite3`) for local storage because:
-- It provides a robust, SQL-compliant database engine without the need for a separate server process.
-- It handles concurrent access better than manual JSON file manipulation.
-- It is perfect for local caching and keeps the architecture simple yet scalable for this demo.
+We chose **SQLite** (`sqlite3`) over In-Memory or JSON file storage for the following reasons:
+
+1.  **Persistence**: Unlike **In-Memory** storage, SQLite retains data after server restarts, ensuring issues don't need to be re-fetched every time.
+2.  **Concurrency & Scalability**: Unlike **JSON file storage**, which requires reading/writing the entire file for every update and risks corruption with concurrent writes, SQLite handles concurrent access safely and efficiently.
+3.  **Querying**: SQLite allows for efficient SQL querying (e.g., matching by ID, filtering), which is more robust than parsing large JSON arrays manually.
+4.  **Simplicity**: It provides a robust, zero-configuration database engine without the overhead of a separate server process (like PostgreSQL/MySQL).
 
 ## Prompts Used
 
+### Creation Prompt
+The application was generated using the following initial prompt:
+> "Build a Node.js backend service using Express with the following requirements: 
+> POST /scan: Fetch all open GitHub issues... Cache using JSON/SQLite. 
+> POST /analyze: Load cached issues... Combine with prompt... Call LLM. 
+> Use async/await, clean separation of routes and services. Bonus: GitHub token, limit issue count, log scan time."
+
 ### Design & Architecture
-- "Build a Node.js backend using Express to scan GitHub issues and analyze them with an LLM."
 - "Use SQLite for local storage to cache issues."
 - "Use Google Gemini for the LLM integration."
 
