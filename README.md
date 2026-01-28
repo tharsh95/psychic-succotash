@@ -96,10 +96,9 @@ The application was generated using the following initial prompt:
 > "Build a Node.js backend service using Express with the following requirements: 
 > POST /scan: Fetch all open GitHub issues... Cache using JSON/SQLite. 
 > POST /analyze: Load cached issues... Combine with prompt... Call LLM. 
-> Use async/await, clean separation of routes and services. Bonus: GitHub token, limit issue count, log scan time."
 
 ### Design & Architecture
-- "Use SQLite for local storage to cache issues."
+- "Use SQLite for local storage to store issues."
 - "Use Google Gemini for the LLM integration."
 
 ### Implementation
